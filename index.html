@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian插件汉化工具</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin: 15px 0;
+            display: none;
+            font-weight: 500;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .progress {
+            width: 100%;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .selected-path {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 4px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .path-result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .path-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .path-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .path-result.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .advanced-settings {
+            margin-top: 15px;
+        }
+
+        .toggle-advanced {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+
+        .advanced-content {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .log-container {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .log-header {
+            background: #e9ecef;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+            color: #495057;
+            border-radius: 6px 6px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .log-content {
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+
+        .log-info {
+            color: #007bff;
+        }
+
+        .log-success {
+            color: #28a745;
+        }
+
+        .log-warning {
+            color: #ffc107;
+        }
+
+        .log-error {
+            color: #dc3545;
+        }
+
+        .log-timestamp {
+            color: #6c757d;
+            font-size: 11px;
+        }
+
+        .clear-log {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .clear-log:hover {
+            background: #c82333;
+        }
+
+        .save-config {
+            background: #17a2b8;
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            margin-left: 10px;
+        }
+
+        .save-config:hover {
+            background: #138496;
+        }
+
+        .config-saved {
+            color: #28a745;
+            font-size: 12px;
+            margin-left: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌏 Obsidian插件汉化工具</h1>
+
+        <div class="section">
+            <h3>📁 文件夹路径模式</h3>
+            <div class="form-group">
+                <label for="folderPath">文件夹路径:</label>
+                <input type="text" id="folderPath" placeholder="输入文件夹的完整路径，例如: D:\MyPlugin">
+                <div style="margin-top: 10px;">
+                    <button onclick="testFolderPath()" class="btn btn-success">测试路径</button>
+                    <div id="folderTestResult" class="path-result"></div>
+                </div>
+                <div style="margin-top: 10px; color: #666; font-size: 14px;">
+                    💡 直接在原文件位置进行翻译，保持文件目录结构不变
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🔑 API配置</h3>
+            <div class="form-group">
+                <label for="apiKey">OpenRouter API Key:</label>
+                <input type="password" id="apiKey" placeholder="已预置有效API Key，可立即使用">
+                <button onclick="saveApiKey()" class="btn save-config">保存配置</button>
+                <span id="configSaved" class="config-saved">✅ 已保存</span>
+                <div style="margin-top: 5px; color: #666; font-size: 12px;">
+                    💡 配置将保存在本地，下次打开时自动加载
+                </div>
+            </div>
+
+            <div class="advanced-settings">
+                <button class="toggle-advanced" onclick="toggleAdvanced()">⚙️ 高级设置</button>
+                <div id="advancedContent" class="advanced-content">
+                    <div class="form-group">
+                        <label for="model">AI模型:</label>
+                        <input type="text" id="model" value="minimax/minimax-m2:free">
+                    </div>
+                    <div class="form-group">
+                        <label for="siteUrl">网站URL:</label>
+                        <input type="text" id="siteUrl" value="http://localhost:5000">
+                    </div>
+                    <div class="form-group">
+                        <label for="siteName">网站名称:</label>
+                        <input type="text" id="siteName" value="Obsidian Plugin Translator">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <button id="translateBtn" class="btn btn-primary" onclick="startTranslation()" disabled>🚀 开始汉化</button>
+            <div id="status" class="status"></div>
+            <div id="progress" class="progress">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div id="logContainer" class="log-container">
+            <div class="log-header">
+                <span>📋 实时日志</span>
+                <button class="clear-log" onclick="clearLog()">清空日志</button>
+            </div>
+            <div id="logContent" class="log-content"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFiles = [];
+
+        function toggleAdvanced() {
+            const content = document.getElementById('advancedContent');
+            const button = document.querySelector('.toggle-advanced');
+
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                button.textContent = '⚙️ 高级设置';
+            } else {
+                content.style.display = 'block';
+                button.textContent = '⚙️ 隐藏高级设置';
+            }
+        }
+
+        function saveApiKey() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const model = document.getElementById('model').value.trim();
+            const siteUrl = document.getElementById('siteUrl').value.trim();
+            const siteName = document.getElementById('siteName').value.trim();
+
+            // 保存到localStorage
+            localStorage.setItem('openrouter_api_key', apiKey);
+            localStorage.setItem('ai_model', model);
+            localStorage.setItem('site_url', siteUrl);
+            localStorage.setItem('site_name', siteName);
+
+            // 显示保存成功提示
+            const savedSpan = document.getElementById('configSaved');
+            savedSpan.style.display = 'inline';
+            setTimeout(() => {
+                savedSpan.style.display = 'none';
+            }, 2000);
+
+            addLog('API配置已保存到本地', 'success');
+        }
+
+        function loadSavedConfig() {
+            // 从localStorage加载保存的配置
+            const savedApiKey = localStorage.getItem('openrouter_api_key');
+            const savedModel = localStorage.getItem('ai_model');
+            const savedSiteUrl = localStorage.getItem('site_url');
+            const savedSiteName = localStorage.getItem('site_name');
+            const savedFolderPath = localStorage.getItem('last_folder_path');
+
+            // 默认API Key (如果没有保存的配置)
+            const defaultApiKey = '';
+
+            if (savedApiKey) {
+                document.getElementById('apiKey').value = savedApiKey;
+            } else {
+                // 如果没有保存的配置，使用默认API Key
+                document.getElementById('apiKey').value = defaultApiKey;
+                // 自动保存默认配置
+                localStorage.setItem('openrouter_api_key', defaultApiKey);
+            }
+
+            if (savedModel) {
+                document.getElementById('model').value = savedModel;
+            }
+            if (savedSiteUrl) {
+                document.getElementById('siteUrl').value = savedSiteUrl;
+            }
+            if (savedSiteName) {
+                document.getElementById('siteName').value = savedSiteName;
+            }
+            if (savedFolderPath) {
+                document.getElementById('folderPath').value = savedFolderPath;
+                // 自动测试保存的路径
+                setTimeout(() => testFolderPath(), 500);
+            }
+        }
+
+        async function testFolderPath() {
+            const folderPath = document.getElementById('folderPath').value.trim();
+            const resultDiv = document.getElementById('folderTestResult');
+            const translateBtn = document.getElementById('translateBtn');
+
+            if (!folderPath) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'path-result error';
+                resultDiv.textContent = '请输入文件夹路径';
+                translateBtn.disabled = true;
+                return;
+            }
+
+            // 保存路径到localStorage
+            localStorage.setItem('last_folder_path', folderPath);
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'path-result info';
+            resultDiv.textContent = '正在测试路径...';
+
+            try {
+                const response = await fetch('/test-folder', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ folderPath })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    resultDiv.className = 'path-result success';
+                    resultDiv.innerHTML = `
+                        ✅ 路径有效！<br>
+                        找到 ${result.fileCount} 个支持文件<br>
+                        路径: ${result.actualPath}
+                    `;
+                    translateBtn.disabled = false;
+                    addLog(`路径测试成功: ${result.actualPath} (${result.fileCount} 个文件)`, 'success');
+                } else {
+                    resultDiv.className = 'path-result error';
+                    resultDiv.textContent = `❌ ${result.error}`;
+                    translateBtn.disabled = true;
+                    addLog(`路径测试失败: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                resultDiv.className = 'path-result error';
+                resultDiv.textContent = `❌ 连接错误: ${error.message}`;
+                translateBtn.disabled = true;
+                addLog(`路径测试连接错误: ${error.message}`, 'error');
+            }
+        }
+
+        function updateStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+            status.style.display = 'block';
+
+            // 同时添加到日志
+            addLog(message, type);
+        }
+
+        function addLog(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const logContent = document.getElementById('logContent');
+
+            // 显示日志容器
+            logContainer.style.display = 'block';
+
+            // 创建时间戳
+            const timestamp = new Date().toLocaleTimeString();
+
+            // 创建日志条目
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.innerHTML = `<span class="log-timestamp">[${timestamp}]</span> ${message}`;
+
+            // 添加到日志内容
+            logContent.appendChild(logEntry);
+
+            // 自动滚动到底部
+            logContent.scrollTop = logContent.scrollHeight;
+
+            // 限制日志条目数量
+            const maxEntries = 100;
+            const entries = logContent.children;
+            if (entries.length > maxEntries) {
+                logContent.removeChild(entries[0]);
+            }
+        }
+
+        function clearLog() {
+            const logContent = document.getElementById('logContent');
+            logContent.innerHTML = '';
+            addLog('日志已清空', 'info');
+        }
+
+        function updateProgress(percent) {
+            const progressBar = document.getElementById('progressBar');
+            const progress = document.getElementById('progress');
+            progress.style.display = 'block';
+            progressBar.style.width = percent + '%';
+
+            if (percent >= 100) {
+                setTimeout(() => {
+                    progress.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        async function startTranslation() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            if (!apiKey) {
+                updateStatus('请输入API Key', 'error');
+                return;
+            }
+
+            const folderPath = document.getElementById('folderPath').value.trim();
+            if (!folderPath) {
+                updateStatus('请输入文件夹路径', 'error');
+                return;
+            }
+
+            const translateBtn = document.getElementById('translateBtn');
+            translateBtn.disabled = true;
+            translateBtn.textContent = '汉化中...';
+
+            addLog('开始汉化流程', 'info');
+            addLog(`使用模式: 文件夹路径模式`, 'info');
+            addLog(`目标文件夹: ${folderPath}`, 'info');
+            addLog(`API配置: 模型 ${document.getElementById('model').value}`, 'info');
+            updateStatus('准备开始汉化...', 'info');
+            updateProgress(0);
+
+            try {
+                updateStatus(`正在处理文件夹: ${folderPath}`, 'info');
+                updateProgress(20);
+
+                addLog(`发送文件夹翻译请求: ${folderPath}`, 'info');
+
+                const response = await fetch('/translate-folder', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        folderPath: folderPath,
+                        apiKey: apiKey,
+                        model: document.getElementById('model').value,
+                        siteUrl: document.getElementById('siteUrl').value,
+                        siteName: document.getElementById('siteName').value
+                    })
+                });
+
+                await handleTranslationResponse(response);
+
+            } catch (error) {
+                console.error('Translation error:', error);
+                addLog(`翻译过程中发生错误: ${error.message}`, 'error');
+                updateStatus(`汉化失败: ${error.message}`, 'error');
+            } finally {
+                translateBtn.disabled = false;
+                translateBtn.textContent = '🚀 开始汉化';
+            }
+        }
+
+        async function handleTranslationResponse(response) {
+            updateProgress(50);
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                addLog(`服务器响应错误: HTTP ${response.status}`, 'error');
+                addLog(`错误详情: ${errorText}`, 'error');
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            addLog('接收到服务器响应，解析结果...', 'info');
+            const result = await response.json();
+            updateProgress(80);
+
+            if (result.success) {
+                updateProgress(100);
+                updateStatus(`汉化完成！处理了 ${result.processed_count} 个文件，翻译了 ${result.translated_count} 个文件。原文件已备份。`, 'success');
+
+                addLog('翻译任务完成!', 'success');
+                addLog(`处理文件数: ${result.processed_count}`, 'success');
+                addLog(`翻译文件数: ${result.translated_count}`, 'success');
+                if (result.backup_dir) {
+                    addLog(`备份目录: ${result.backup_dir}`, 'success');
+                }
+            } else {
+                addLog(`翻译失败: ${result.error || '未知错误'}`, 'error');
+                throw new Error(result.error || '翻译失败');
+            }
+        }
+
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 启动日志流
+            startLogStream();
+
+            // 加载保存的配置
+            loadSavedConfig();
+
+            // 监听输入变化，自动保存配置
+            ['apiKey', 'model', 'siteUrl', 'siteName'].forEach(id => {
+                document.getElementById(id).addEventListener('change', function() {
+                    saveApiKey();
+                });
+            });
+
+            // 监听文件夹路径变化
+            document.getElementById('folderPath').addEventListener('input', function() {
+                const translateBtn = document.getElementById('translateBtn');
+                translateBtn.disabled = !this.value.trim();
+            });
+        });
+
+        // 日志流相关变量
+        let logEventSource = null;
+
+        function startLogStream() {
+            if (logEventSource) {
+                logEventSource.close();
+            }
+
+            try {
+                logEventSource = new EventSource('/logs');
+
+                logEventSource.onmessage = function(event) {
+                    const logData = JSON.parse(event.data);
+
+                    // 忽略心跳消息
+                    if (logData.level === 'HEARTBEAT') {
+                        return;
+                    }
+
+                    // 映射日志级别
+                    let logType = 'info';
+                    switch (logData.level) {
+                        case 'SUCCESS':
+                            logType = 'success';
+                            break;
+                        case 'ERROR':
+                        case 'CRITICAL':
+                            logType = 'error';
+                            break;
+                        case 'WARNING':
+                            logType = 'warning';
+                            break;
+                        default:
+                            logType = 'info';
+                    }
+
+                    addLog(logData.message, logType);
+                };
+
+                logEventSource.onerror = function(event) {
+                    console.error('日志流连接错误:', event);
+                    addLog('日志流连接断开，尝试重新连接...', 'warning');
+
+                    // 5秒后重连
+                    setTimeout(startLogStream, 5000);
+                };
+
+                addLog('日志流连接已建立', 'success');
+
+            } catch (error) {
+                console.error('启动日志流失败:', error);
+                addLog('无法启动日志流: ' + error.message, 'error');
+            }
+        }
+
+        function stopLogStream() {
+            if (logEventSource) {
+                logEventSource.close();
+                logEventSource = null;
+            }
+        }
+    </script>
+</body>
+</html>
