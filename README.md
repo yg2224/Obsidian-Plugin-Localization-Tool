@@ -296,9 +296,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 联系方式 Contact
 
-- **项目地址**: https://github.com/username/obsidian-localization-tool
-- **问题反馈**: https://github.com/username/obsidian-localization-tool/issues
-- **邮箱**: your-email@example.com
+- **项目地址**: https://github.com/yg2224/obsidian-localization-tool
+- **问题反馈**: https://github.com/yg2224/obsidian-localization-tool/issues
+- **邮箱**: 2677406151@qq.com
 
 ---
 
